@@ -35,9 +35,7 @@ setuptools.setup(
     package_dir={'':'src'},                 # directory of the source code of the package
     packages=setuptools.find_packages(where="src"), # list of all python modules to be installed
     install_requires=[           # package dependencies
-                        # pandas and pyspark are provided by Databricks runtimes and are not
-                        # listed, so installing this package never replaces the runtime versions
-                        # 'pandas>=1.4.4',
-                        'openpyxl>=3.0.0,<4.0.0',    # Excel read/write (df.py); not preinstalled on serverless
+                        'pandas<3.0.0',     # PySpark does not yet fully support pandas >= 3.0.0
+                        'openpyxl',
                     ]
     )
